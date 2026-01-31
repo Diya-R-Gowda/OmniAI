@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniAI Shopping Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 350px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .header {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .header h1 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    
+    .status {
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .content {
+      padding: 20px;
+    }
+    
+    .cart-events {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .event-item {
+      background: rgba(255,255,255,0.1);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .event-item h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    
+    .event-item p {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    
+    .button {
+      background: white;
+      color: #667eea;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 12px;
+      font-size: 14px;
+      transition: transform 0.2s;
+    }
+    
+    .button:hover {
+      transform: scale(1.02);
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    
+    .stat-card {
+      background: rgba(255,255,255,0.1);
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .stat-card h4 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    
+    .stat-card p {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      opacity: 0.8;
+    }
+    
+    .empty-state p {
+      font-size: 14px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🛍️ OmniAI</h1>
+    <p>AI Shopping Assistant</p>
+  </div>
+  
+  <div class="status">
+    <div class="status-indicator"></div>
+    <div>
+      <strong>Tracking Active</strong>
+      <p style="font-size: 12px; opacity: 0.8;">Monitoring cart activity</p>
+    </div>
+  </div>
+  
+  <div class="content">
+    <h2 style="font-size: 16px; margin-bottom: 12px;">Recent Activity</h2>
+    
+    <div id="cartEvents" class="cart-events"></div>
+    
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <p>👀 Browse Myntra, Ajio, or H&M</p>
+      <p style="margin-top: 8px;">Add items to cart to see AI magic!</p>
+    </div>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <h4 id="itemsTracked">0</h4>
+        <p>Items Tracked</p>
+      </div>
+      <div class="stat-card">
+        <h4 id="recommendations">0</h4>
+        <p>AI Suggestions</p>
+      </div>
+    </div>
+    
+    <button class="button" id="openDashboard">
+      Open Dashboard
+    </button>
+    
+    <button class="button" style="background: rgba(255,255,255,0.2); color: white;" id="clearEvents">
+      Clear History
+    </button>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

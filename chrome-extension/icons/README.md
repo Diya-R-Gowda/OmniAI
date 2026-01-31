@@ -1,0 +1,5 @@
+<!-- Placeholder for icon16.png - Use any 16x16 shopping cart icon -->
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <rect width="16" height="16" fill="#667eea"/>
+  <text x="8" y="12" font-size="12" fill="white" text-anchor="middle">🛍</text>
+</svg>

@@ -1,0 +1,20 @@
+<!-- This is a placeholder. For better appearance, replace with actual PNG images -->
+
+To create proper icons:
+
+1. Use any image editor (Photoshop, GIMP, Canva, etc.)
+2. Create a shopping bag icon with purple gradient
+3. Export in 3 sizes:
+   - icon16.png (16x16 pixels)
+   - icon48.png (48x48 pixels)
+   - icon128.png (128x128 pixels)
+
+Quick option: Use an online icon generator:
+- https://favicon.io/
+- https://realfavicongenerator.net/
+
+Or download free icons from:
+- https://www.flaticon.com/free-icon/shopping-bag_
+- https://icons8.com/
+
+For now, Chrome will use default icons. The extension works fine without custom icons!
